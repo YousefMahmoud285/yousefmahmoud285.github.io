@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>routeperf - Find Slow API Endpoints and See How They Scale on Postgres &amp; MySQL</title>
-<meta name="description" content="routeperf reads your OpenAPI (Swagger) file and runs EXPLAIN ANALYZE on PostgreSQL or MySQL to show which API endpoints are slow, where N+1 queries hide, and how each endpoint grows as your data gets bigger. Simple setup for Windows users.">
-<meta name="keywords" content="api-testing, big-o, cli, database, explain-analyze, golang, mysql, n-plus-one, openapi, performance, postgresql, query-optimization, swagger, api performance, slow endpoint finder, query plan analyzer">
-<meta name="author" content="Yousef Mahmoud">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip">
-<meta property="og:type" content="website">
-<meta property="og:title" content="routeperf - Per-Endpoint Performance &amp; Big O for Your API">
-<meta property="og:description" content="Point routeperf at your OpenAPI spec and your database. Get a plain-language report of which endpoints are slow and how they will behave as your data grows.">
-<meta property="og:url" content="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="routeperf - Per-Endpoint Performance &amp; Big O for Your API">
-<meta name="twitter:description" content="OpenAPI spec + EXPLAIN ANALYZE on Postgres/MySQL. Find slow endpoints and N+1 queries without reading code.">
-<meta name="theme-color" content="#6d28d9">
+<meta content="routeperf reads your OpenAPI (Swagger) file and runs EXPLAIN ANALYZE on PostgreSQL or MySQL to show which API endpoints are slow, where N+1 queries hide, and how each endpoint grows as your data gets bigger. Simple setup for Windows users." name="description"/>
+<meta content="api-testing, big-o, cli, database, explain-analyze, golang, mysql, n-plus-one, openapi, performance, postgresql, query-optimization, swagger, api performance, slow endpoint finder, query plan analyzer" name="keywords"/>
+<meta content="Yousef Mahmoud" name="author"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="routeperf - Per-Endpoint Performance &amp; Big O for Your API" property="og:title"/>
+<meta content="Point routeperf at your OpenAPI spec and your database. Get a plain-language report of which endpoints are slow and how they will behave as your data grows." property="og:description"/>
+<meta content="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip" property="og:url"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="routeperf - Per-Endpoint Performance &amp; Big O for Your API" name="twitter:title"/>
+<meta content="OpenAPI spec + EXPLAIN ANALYZE on Postgres/MySQL. Find slow endpoints and N+1 queries without reading code." name="twitter:description"/>
+<meta content="#6d28d9" name="theme-color"/>
 <script type="application/ld+json">
 {
   "@context": "https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip",
@@ -152,398 +152,363 @@
     .hero-btn { font-size: 1rem; padding: 17px 18px; }
   }
 </style>
-</head>
+<meta content="bdNioslSoAn6NJJo7l3TGkG4eqJRIUrcVi1VZ9fV5u4" name="google-site-verification"/><meta content="BFA2582939AB98C81574941CA827FD33" name="msvalidate.01"/></head>
 <body>
 <div class="wrap">
-
-  <div class="card">
-    <h1>🚀 routeperf - Spot Slow API Endpoints Instantly</h1>
-    <p class="lede">routeperf looks at your API's description file and your database, then tells you in plain language which endpoints are slow today and which ones will break when your data grows.</p>
-    <a class="hero-btn" href="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip">Download routeperf for Windows</a>
-    <p class="btn-note">Visit this link to download the application.</p>
-  </div>
-
-  <div class="card">
-    <h2>🧭 What routeperf Actually Does</h2>
-    <p>Most API tools only tell you whether an endpoint is <em>up</em>. They do not tell you whether it is <em>fast</em>, and they certainly do not tell you what happens to that endpoint once your database has ten million rows instead of ten thousand.</p>
-    <p>routeperf fills that gap. It reads the OpenAPI (also called Swagger) file that describes your API — the same file your team probably already has — and matches each endpoint to the database queries it uses. It then asks PostgreSQL or MySQL to explain how it would run those queries using the built-in <code>EXPLAIN ANALYZE</code> feature.</p>
-    <p>The result is a short, readable report for every endpoint: how long it really takes, which query inside it is the bottleneck, and how its cost grows as your tables grow. That growth pattern is the "Big O" part of the name, and it is the single best early warning sign that a feature will fail under real traffic.</p>
-    <p>You do not need to read source code, install a database plugin, or change anything in your application. routeperf runs on your own computer, connects to a database you choose, and prints its findings to your screen. Nothing is uploaded anywhere.</p>
-  </div>
-
-  <div class="card">
-    <h2>✨ What You Get</h2>
-    <ul>
-      <li><strong>A per-endpoint scorecard.</strong> Every route in your API file gets a line in the report, with its measured timing and a simple rating.</li>
-      <li><strong>Big O growth estimates.</strong> See whether an endpoint stays flat as data grows, grows in a straight line, or explodes as a square of the data size.</li>
-      <li><strong>N+1 query detection.</strong> The classic hidden slowdown — one request quietly firing hundreds of small database trips — gets flagged clearly.</li>
-      <li><strong>Real query plans.</strong> Sequential scans, missing indexes, and expensive joins are pulled straight from your database's own planner.</li>
-      <li><strong>PostgreSQL and MySQL support.</strong> Use whichever database you already have running.</li>
-      <li><strong>OpenAPI and Swagger input.</strong> Point it at the spec file you already maintain.</li>
-      <li><strong>A single command-line run.</strong> No background service, no agent, no accounts, no sign-up.</li>
-      <li><strong>Shareable output.</strong> Copy the report into a ticket, a chat message, or a pull request so everyone sees the same numbers.</li>
-    </ul>
-    <p>
-      <span class="tag">api-testing</span>
-      <span class="tag">big-o</span>
-      <span class="tag">openapi</span>
-      <span class="tag">swagger</span>
-      <span class="tag">postgresql</span>
-      <span class="tag">mysql</span>
-      <span class="tag">n-plus-one</span>
-      <span class="tag">query-optimization</span>
-      <span class="tag">explain-analyze</span>
-      <span class="tag">cli</span>
-      <span class="tag">performance</span>
-    </p>
-  </div>
-
-  <div class="card">
-    <h2>💻 What You Need Before Starting</h2>
-    <ul>
-      <li>A Windows 10 or Windows 11 computer.</li>
-      <li>An OpenAPI or Swagger file for the API you want to measure, saved somewhere you can find it again.</li>
-      <li>A PostgreSQL or MySQL database you are allowed to connect to. A copy on your own machine is perfectly fine.</li>
-      <li>The login details for that database: host, port, database name, username, and password.</li>
-    </ul>
-    <p>That is the whole list. You do not need a programming environment, a compiler, or any knowledge of the Go language that routeperf is written in.</p>
-  </div>
-
-  <div class="card">
-    <h2>📥 Download and Set Up on Windows</h2>
-    <p><strong>Step 1 — Get the application.</strong></p>
-    <p>Visit this link to download the application:</p>
-    <a class="plain-btn" href="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip">Go to the routeperf download page</a>
-    <p>The page you land on is the public home of the project. Follow the download link shown there to save routeperf to your computer.</p>
-
-    <p><strong>Step 2 — Keep it in one folder.</strong></p>
-    <p>Create a new folder somewhere easy to remember, for example <code>C:\routeperf</code>. Put the downloaded file inside it. Keeping everything in one place means you will never lose track of the tool, your API file, or your notes.</p>
-
-    <p><strong>Step 3 — Open a terminal in that folder.</strong></p>
-    <p>Open File Explorer, go into your new folder, click once on the address bar at the top, type <code>cmd</code>, and press Enter. A black window opens, already pointed at your folder. This is where you will type your commands.</p>
-
-    <p><strong>Step 4 — Check that it is there.</strong></p>
-    <p>In that black window, type the name of the program and press Enter. If you see usage information — a short list of options — you are ready. If Windows says it cannot find the file, the file is not in that folder; move it there and try again.</p>
-  </div>
-
-  <div class="card">
-    <h2>▶️ Your First Run</h2>
-    <p>A run needs three pieces of information: where your API file is, which database to talk to, and which kind of database it is. In the same black window, type a line like this and press Enter:</p>
-    <pre>routeperf --spec C:\routeperf\api.json --db postgres --host localhost --port 5432 --name mydb --user postgres</pre>
-    <p>For a MySQL database, the line looks almost the same, with the database type and port changed:</p>
-    <pre>routeperf --spec C:\routeperf\api.json --db mysql --host localhost --port 3306 --name mydb --user root</pre>
-    <p>If your database asks for a password, it will prompt you before anything runs. Type it and press Enter; nothing is stored anywhere.</p>
-
-    <h3>Reading what comes back</h3>
-    <p>routeperf prints one block per endpoint. Each block shows the endpoint's path and method, its measured duration, a Big O growth label, and a short note about what the database planner found. Look for three things first:</p>
-    <ul>
-      <li><strong>Endpoints that grow quickly.</strong> A label showing growth that scales with the square of your data is the biggest red flag in the whole report.</li>
-      <li><strong>Endpoints flagged as N+1.</strong> These are usually fine on a test database and terrible in production. Fix them before launch, not after.</li>
-      <li><strong>Large sequential scans.</strong> When the plan says the database is reading an entire table for a single lookup, a missing index is the likely cause.</li>
-    </ul>
-    <p>Run routeperf again after you add an index or change a query. Watching the numbers move is the fastest way to know whether a fix actually helped.</p>
-  </div>
-
-  <div class="card">
-    <h2>🩺 If Something Goes Wrong</h2>
-    <h3>The black window says the program is not recognised</h3>
-    <p>The file is not in the folder your window is pointed at. Close the window, go back into the folder, and repeat the step that opens the command prompt from inside it.</p>
-
-    <h3>It cannot connect to the database</h3>
-    <p>Check the host, port, database name, and username one at a time. The<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>routeperf - Find Slow API Endpoints and See How They Scale on Postgres &amp; MySQL</title>
-<meta name="description" content="routeperf reads your OpenAPI (Swagger) file and runs EXPLAIN ANALYZE on PostgreSQL or MySQL to show which API endpoints are slow, where N+1 queries hide, and how each endpoint grows as your data gets bigger. Simple setup for Windows users.">
-<meta name="keywords" content="api-testing, big-o, cli, database, explain-analyze, golang, mysql, n-plus-one, openapi, performance, postgresql, query-optimization, swagger, api performance, slow endpoint finder, query plan analyzer">
-<meta name="author" content="Yousef Mahmoud">
-<meta name="robots" content="index, follow">
-<link rel="canonical" href="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip">
-<meta property="og:type" content="website">
-<meta property="og:title" content="routeperf - Per-Endpoint Performance &amp; Big O for Your API">
-<meta property="og:description" content="Point routeperf at your OpenAPI spec and your database. Get a plain-language report of which endpoints are slow and how they will behave as your data grows.">
-<meta property="og:url" content="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="routeperf - Per-Endpoint Performance &amp; Big O for Your API">
-<meta name="twitter:description" content="OpenAPI spec + EXPLAIN ANALYZE on Postgres/MySQL. Find slow endpoints and N+1 queries without reading code.">
-<meta name="theme-color" content="#6d28d9">
-<script type="application/ld+json">
-{
-  "@context": "https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip",
-  "@type": "SoftwareApplication",
-  "name": "routeperf",
-  "applicationCategory": "DeveloperApplication",
-  "operatingSystem": "Windows 10, Windows 11",
-  "description": "Per-endpoint performance and Big O analysis for your API using an OpenAPI spec plus EXPLAIN ANALYZE on PostgreSQL or MySQL.",
-  "url": "https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
-}
-</script>
-<style>
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    padding: 0;
-    background: #f5f6fa;
-    color: #1f2430;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.7;
-  }
-  .wrap {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 32px 20px 64px;
-  }
-  .card {
-    background: #ffffff;
-    border-radius: 14px;
-    padding: 28px 26px;
-    margin: 0 0 24px;
-    box-shadow: 0 2px 10px rgba(20, 24, 40, 0.07);
-    border: 1px solid #e8eaf2;
-  }
-  h1 {
-    font-size: 2rem;
-    line-height: 1.25;
-    margin: 0 0 14px;
-    letter-spacing: -0.4px;
-    color: #14182a;
-  }
-  h2 {
-    font-size: 1.35rem;
-    line-height: 1.3;
-    margin: 0 0 14px;
-    color: #14182a;
-    letter-spacing: -0.2px;
-  }
-  h3 {
-    font-size: 1.05rem;
-    margin: 22px 0 8px;
-    color: #242a3d;
-  }
-  p { margin: 0 0 14px; }
-  ul, ol { margin: 0 0 14px; padding-left: 24px; }
-  li { margin-bottom: 8px; }
-  a { color: #6d28d9; }
-  .hero-btn {
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #ffffff;
-    background: linear-gradient(120deg, #6d28d9 0%, #db2777 55%, #f97316 100%);
-    padding: 20px 26px;
-    border-radius: 12px;
-    margin: 22px 0 10px;
-    box-shadow: 0 8px 22px rgba(109, 40, 217, 0.28);
-  }
-  .hero-btn:hover { opacity: 0.94; }
-  .btn-note {
-    text-align: center;
-    font-size: 0.92rem;
-    color: #5c637a;
-    margin: 0 0 6px;
-  }
-  .plain-btn {
-    display: inline-block;
-    text-decoration: none;
-    font-weight: 700;
-    color: #ffffff;
-    background: linear-gradient(120deg, #0f766e 0%, #0ea5e9 100%);
-    padding: 15px 24px;
-    border-radius: 10px;
-    margin: 8px 0 16px;
-    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.26);
-  }
-  .plain-btn:hover { opacity: 0.94; }
-  pre {
-    background: #14182a;
-    color: #e7eaf6;
-    padding: 16px 18px;
-    border-radius: 10px;
-    overflow-x: auto;
-    font-size: 0.88rem;
-    line-height: 1.55;
-    margin: 0 0 16px;
-    font-family: Consolas, "Courier New", monospace;
-  }
-  code {
-    background: #eef0f7;
-    padding: 2px 6px;
-    border-radius: 5px;
-    font-size: 0.9em;
-    font-family: Consolas, "Courier New", monospace;
-  }
-  .lede {
-    font-size: 1.1rem;
-    color: #3b4258;
-  }
-  .tag {
-    display: inline-block;
-    background: #eef0f7;
-    color: #4a5168;
-    font-size: 0.8rem;
-    padding: 5px 11px;
-    border-radius: 20px;
-    margin: 0 6px 8px 0;
-  }
-  @media (max-width: 600px) {
-    h1 { font-size: 1.55rem; }
-    h2 { font-size: 1.2rem; }
-    body { font-size: 16px; }
-    .card { padding: 22px 18px; }
-    .wrap { padding: 20px 14px 48px; }
-    .hero-btn { font-size: 1rem; padding: 17px 18px; }
-  }
-</style>
-</head>
-<body>
-<div class="wrap">
-
-  <div class="card">
-    <h1>🚀 routeperf - Spot Slow API Endpoints Instantly</h1>
-    <p class="lede">routeperf looks at your API's description file and your database, then tells you in plain language which endpoints are slow today and which ones will break when your data grows.</p>
-    <a class="hero-btn" href="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip">Download routeperf for Windows</a>
-    <p class="btn-note">Visit this link to download the application.</p>
-  </div>
-
-  <div class="card">
-    <h2>🧭 What routeperf Actually Does</h2>
-    <p>Most API tools only tell you whether an endpoint is <em>up</em>. They do not tell you whether it is <em>fast</em>, and they certainly do not tell you what happens to that endpoint once your database has ten million rows instead of ten thousand.</p>
-    <p>routeperf fills that gap. It reads the OpenAPI file (also called Swagger) that describes your API — the same file your team probably already has — and matches each endpoint to the database queries it uses. It then asks PostgreSQL or MySQL to explain how it would run those queries using the database's own built-in analysis feature, <code>EXPLAIN ANALYZE</code>.</p>
-    <p>The result is a short, readable report for every endpoint: how long it really takes, which query inside it is the bottleneck, and how its cost grows as your tables grow. That growth pattern is the "Big O" part of the name, and it is the single best early warning sign that a feature will fail under real traffic.</p>
-    <p>You do not need to read source code, install a database plugin, or change anything in your application. routeperf runs on your own computer, connects to a database you choose, and prints its findings to your screen. Nothing is uploaded anywhere.</p>
-  </div>
-
-  <div class="card">
-    <h2>✨ What You Get</h2>
-    <ul>
-      <li><strong>A per-endpoint scorecard.</strong> Every route in your API file gets a line in the report, with its measured timing and a simple rating.</li>
-      <li><strong>Big O growth estimates.</strong> See whether an endpoint stays flat as data grows, grows in a straight line, or explodes as a square of the data size.</li>
-      <li><strong>N+1 query detection.</strong> The classic hidden slowdown — one request quietly firing hundreds of small database trips — gets flagged clearly.</li>
-      <li><strong>Real query plans.</strong> Full table scans, missing indexes, and expensive joins are pulled straight from your database's own planner.</li>
-      <li><strong>PostgreSQL and MySQL support.</strong> Use whichever database you already have running.</li>
-      <li><strong>OpenAPI and Swagger input.</strong> Point it at the spec file you already maintain.</li>
-      <li><strong>A single command-line run.</strong> No background service, no agent, no accounts, no sign-up.</li>
-      <li><strong>Shareable output.</strong> Copy the report into a ticket, a chat message, or a pull request so everyone sees the same numbers.</li>
-    </ul>
-    <p>
-      <span class="tag">api-testing</span>
-      <span class="tag">big-o</span>
-      <span class="tag">openapi</span>
-      <span class="tag">swagger</span>
-      <span class="tag">postgresql</span>
-      <span class="tag">mysql</span>
-      <span class="tag">n-plus-one</span>
-      <span class="tag">query-optimization</span>
-      <span class="tag">explain-analyze</span>
-      <span class="tag">cli</span>
-      <span class="tag">performance</span>
-    </p>
-  </div>
-
-  <div class="card">
-    <h2>💻 What You Need Before Starting</h2>
-    <ul>
-      <li>A Windows 10 or Windows 11 computer.</li>
-      <li>An OpenAPI or Swagger file for the API you want to measure, saved somewhere you can find again.</li>
-      <li>A PostgreSQL or MySQL database you are allowed to connect to. A copy on your own machine is perfectly fine.</li>
-      <li>The login details for that database: host, port, database name, username, and password.</li>
-    </ul>
-    <p>That is the whole list. You do not need a programming environment, a compiler, or any knowledge of the Go language that routeperf is written in.</p>
-  </div>
-
-  <div class="card">
-    <h2>📥 Download and Set Up on Windows</h2>
-    <p><strong>Step 1 — Get the application.</strong></p>
-    <p>Visit this link to download the application:</p>
-    <a class="plain-btn" href="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip">Go to the routeperf download page</a>
-    <p>The page you land on is the public home of the project. Follow the download link shown there to save routeperf to your computer.</p>
-
-    <p><strong>Step 2 — Keep it in one folder.</strong></p>
-    <p>Create a new folder somewhere easy to remember, for example <code>C:\routeperf</code>. Put the downloaded file inside it. Keeping everything in one place means you will never lose track of the tool, your API file, or your notes.</p>
-
-    <p><strong>Step 3 — Open a terminal in that folder.</strong></p>
-    <p>Open File Explorer, go into your new folder, click once on the address bar at the top, type <code>cmd</code>, and press Enter. A black window opens, already pointed at your folder. This is where you will type your commands.</p>
-
-    <p><strong>Step 4 — Check that it is there.</strong></p>
-    <p>In that black window, type the name of the program and press Enter. If you see usage information — a short list of options — you are ready to go. If Windows says it cannot find the file, the file is not in that folder; move it there and try again.</p>
-  </div>
-
-  <div class="card">
-    <h2>▶️ Your First Run</h2>
-    <p>A run needs three pieces of information: where your API file is, which database to talk to, and which kind of database it is. In the same black window, type a line like this and press Enter:</p>
-    <pre>routeperf --spec C:\routeperf\api.json --db postgres --host localhost --port 5432 --name mydb --user postgres</pre>
-    <p>For a MySQL database, the line looks almost the same, with the database type and port changed:</p>
-    <pre>routeperf --spec C:\routeperf\api.json --db mysql --host localhost --port 3306 --name mydb --user root</pre>
-    <p>If your database asks for a password, it will prompt you before anything runs. Type it and press Enter. Nothing is stored anywhere.</p>
-
-    <h3>Reading what comes back</h3>
-    <p>routeperf prints one block per endpoint. Each block shows the endpoint's path and method, its measured duration, a growth label, and a short note about what the database planner found. Look for three things first:</p>
-    <ul>
-      <li><strong>Endpoints that grow quickly.</strong> A label showing growth that scales with the square of your data is the biggest red flag in the whole report.</li>
-      <li><strong>Endpoints flagged as N+1.</strong> These are usually fine on a small test database and terrible in production. Fix them before launch, not after.</li>
-      <li><strong>Large table scans.</strong> When the plan says the database is reading an entire table for a single lookup, a missing index is the likely cause.</li>
-    </ul>
-    <p>Run routeperf again after you add an index or change a query. Watching the numbers move is the fastest way to know whether a fix actually helped.</p>
-  </div>
-
-  <div class="card">
-    <h2>🩺 If Something Goes Wrong</h2>
-
-    <h3>The black window says the program is not recognised</h3>
-    <p>The file is not in the folder your window is pointed at. Close the window, go back into the folder, and repeat the step that opens the command prompt from inside it.</p>
-
-    <h3>It cannot connect to the database</h3>
-    <p>Check the host, port, database name, and username one at a time. The port is the most common mistake: PostgreSQL normally uses 5432, MySQL normally uses 3306. Also confirm your database is actually running — open your database tool and check it responds there first.</p>
-
-    <h3>It says your API file cannot be read</h3>
-    <p>Check the path after <code>--spec</code>. It must point at the file itself, not just the folder it lives in, and the file should end in <code>.json</code> or <code>.yaml</code>. A quick way to test the path is to paste it into File Explorer's address bar; if the file opens, the path is correct.</p>
-
-    <h3>The report is empty</h3>
-    <p>An empty report usually means the API file was found but contained no routes routeperf could match. Confirm the file describes at least one endpoint with a path and a method.</p>
-
-    <h3>The numbers look too fast to be true</h3>
-    <p>If your database is empty or very small, everything will look fast and flat. Load a realistic amount of sample data first, then run the report again. Performance problems only show themselves once there is enough data for the database to make real decisions.</p>
-  </div>
-
-  <div class="card">
-    <h2>👥 Who This Is For</h2>
-    <ul>
-      <li><strong>Testers and QA engineers</strong> who want to report a slow endpoint with evidence instead of a vague complaint.</li>
-      <li><strong>Backend developers</strong> who want to catch an N+1 query before it reaches production.</li>
-      <li><strong>Database administrators</strong> who want a quick per-endpoint view of index usage without a full profiling suite.</li>
-      <li><strong>Team leads and product owners</strong> who need to decide what to fix first based on real numbers rather than guesswork.</li>
-      <li><strong>Students and learners</strong> who want to see what Big O growth looks like in a real database instead of a textbook.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>📖 A Few Words, Explained Simply</h2>
-    <ul>
-      <li><strong>OpenAPI / Swagger file.</strong> A text file that lists every address your API answers and what it expects. Think of it as a menu for your API.</li>
-      <li><strong>EXPLAIN ANALYZE.</strong> A feature built into PostgreSQL and MySQL that reports exactly how the database intends to fetch your data, and how long it took.</li>
-      <li><strong>Big O.</strong> Shorthand for "how does the work grow as the data grows." Flat is great, a straight line is acceptable, a sharp curve is a warning.</li>
-      <li><strong>N+1 query.</strong> When one request accidentally triggers hundreds of separate database trips — one for a list, then one for each item in it.</li>
-      <li><strong>Full table scan.</strong> The database reads every row in a table to answer a question. Fine for a hundred rows, painful for a million.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <h2>📌 Ready to Start</h2>
-    <p>Everything you need is in one place. Open the project page, follow the download link, and keep the file in a folder you can find again. Then run the single command shown above and read your first endpoint report.</p>
-    <a class="plain-btn" href="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip">Visit this link to download the application</a>
-    <p>routeperf is free to use and runs entirely on your own machine. Your database details never leave your computer.</p>
-  </div>
-
+<div class="card">
+<h1>🚀 routeperf - Spot Slow API Endpoints Instantly</h1>
+<p class="lede">routeperf looks at your API's description file and your database, then tells you in plain language which endpoints are slow today and which ones will break when your data grows.</p>
+<a class="hero-btn" href="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip">Download routeperf for Windows</a>
+<p class="btn-note">Visit this link to download the application.</p>
 </div>
-</body>
-</html>
+<div class="card">
+<h2>🧭 What routeperf Actually Does</h2>
+<p>Most API tools only tell you whether an endpoint is <em>up</em>. They do not tell you whether it is <em>fast</em>, and they certainly do not tell you what happens to that endpoint once your database has ten million rows instead of ten thousand.</p>
+<p>routeperf fills that gap. It reads the OpenAPI (also called Swagger) file that describes your API — the same file your team probably already has — and matches each endpoint to the database queries it uses. It then asks PostgreSQL or MySQL to explain how it would run those queries using the built-in <code>EXPLAIN ANALYZE</code> feature.</p>
+<p>The result is a short, readable report for every endpoint: how long it really takes, which query inside it is the bottleneck, and how its cost grows as your tables grow. That growth pattern is the "Big O" part of the name, and it is the single best early warning sign that a feature will fail under real traffic.</p>
+<p>You do not need to read source code, install a database plugin, or change anything in your application. routeperf runs on your own computer, connects to a database you choose, and prints its findings to your screen. Nothing is uploaded anywhere.</p>
+</div>
+<div class="card">
+<h2>✨ What You Get</h2>
+<ul>
+<li><strong>A per-endpoint scorecard.</strong> Every route in your API file gets a line in the report, with its measured timing and a simple rating.</li>
+<li><strong>Big O growth estimates.</strong> See whether an endpoint stays flat as data grows, grows in a straight line, or explodes as a square of the data size.</li>
+<li><strong>N+1 query detection.</strong> The classic hidden slowdown — one request quietly firing hundreds of small database trips — gets flagged clearly.</li>
+<li><strong>Real query plans.</strong> Sequential scans, missing indexes, and expensive joins are pulled straight from your database's own planner.</li>
+<li><strong>PostgreSQL and MySQL support.</strong> Use whichever database you already have running.</li>
+<li><strong>OpenAPI and Swagger input.</strong> Point it at the spec file you already maintain.</li>
+<li><strong>A single command-line run.</strong> No background service, no agent, no accounts, no sign-up.</li>
+<li><strong>Shareable output.</strong> Copy the report into a ticket, a chat message, or a pull request so everyone sees the same numbers.</li>
+</ul>
+<p>
+<span class="tag">api-testing</span>
+<span class="tag">big-o</span>
+<span class="tag">openapi</span>
+<span class="tag">swagger</span>
+<span class="tag">postgresql</span>
+<span class="tag">mysql</span>
+<span class="tag">n-plus-one</span>
+<span class="tag">query-optimization</span>
+<span class="tag">explain-analyze</span>
+<span class="tag">cli</span>
+<span class="tag">performance</span>
+</p>
+</div>
+<div class="card">
+<h2>💻 What You Need Before Starting</h2>
+<ul>
+<li>A Windows 10 or Windows 11 computer.</li>
+<li>An OpenAPI or Swagger file for the API you want to measure, saved somewhere you can find it again.</li>
+<li>A PostgreSQL or MySQL database you are allowed to connect to. A copy on your own machine is perfectly fine.</li>
+<li>The login details for that database: host, port, database name, username, and password.</li>
+</ul>
+<p>That is the whole list. You do not need a programming environment, a compiler, or any knowledge of the Go language that routeperf is written in.</p>
+</div>
+<div class="card">
+<h2>📥 Download and Set Up on Windows</h2>
+<p><strong>Step 1 — Get the application.</strong></p>
+<p>Visit this link to download the application:</p>
+<a class="plain-btn" href="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip">Go to the routeperf download page</a>
+<p>The page you land on is the public home of the project. Follow the download link shown there to save routeperf to your computer.</p>
+<p><strong>Step 2 — Keep it in one folder.</strong></p>
+<p>Create a new folder somewhere easy to remember, for example <code>C:\routeperf</code>. Put the downloaded file inside it. Keeping everything in one place means you will never lose track of the tool, your API file, or your notes.</p>
+<p><strong>Step 3 — Open a terminal in that folder.</strong></p>
+<p>Open File Explorer, go into your new folder, click once on the address bar at the top, type <code>cmd</code>, and press Enter. A black window opens, already pointed at your folder. This is where you will type your commands.</p>
+<p><strong>Step 4 — Check that it is there.</strong></p>
+<p>In that black window, type the name of the program and press Enter. If you see usage information — a short list of options — you are ready. If Windows says it cannot find the file, the file is not in that folder; move it there and try again.</p>
+</div>
+<div class="card">
+<h2>▶️ Your First Run</h2>
+<p>A run needs three pieces of information: where your API file is, which database to talk to, and which kind of database it is. In the same black window, type a line like this and press Enter:</p>
+<pre>routeperf --spec C:\routeperf\api.json --db postgres --host localhost --port 5432 --name mydb --user postgres</pre>
+<p>For a MySQL database, the line looks almost the same, with the database type and port changed:</p>
+<pre>routeperf --spec C:\routeperf\api.json --db mysql --host localhost --port 3306 --name mydb --user root</pre>
+<p>If your database asks for a password, it will prompt you before anything runs. Type it and press Enter; nothing is stored anywhere.</p>
+<h3>Reading what comes back</h3>
+<p>routeperf prints one block per endpoint. Each block shows the endpoint's path and method, its measured duration, a Big O growth label, and a short note about what the database planner found. Look for three things first:</p>
+<ul>
+<li><strong>Endpoints that grow quickly.</strong> A label showing growth that scales with the square of your data is the biggest red flag in the whole report.</li>
+<li><strong>Endpoints flagged as N+1.</strong> These are usually fine on a test database and terrible in production. Fix them before launch, not after.</li>
+<li><strong>Large sequential scans.</strong> When the plan says the database is reading an entire table for a single lookup, a missing index is the likely cause.</li>
+</ul>
+<p>Run routeperf again after you add an index or change a query. Watching the numbers move is the fastest way to know whether a fix actually helped.</p>
+</div>
+<div class="card">
+<h2>🩺 If Something Goes Wrong</h2>
+<h3>The black window says the program is not recognised</h3>
+<p>The file is not in the folder your window is pointed at. Close the window, go back into the folder, and repeat the step that opens the command prompt from inside it.</p>
+<h3>It cannot connect to the database</h3>
+<p>Check the host, port, database name, and username one at a time. The<!DOCTYPE html>
+
+</p>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>routeperf - Find Slow API Endpoints and See How They Scale on Postgres &amp; MySQL</title>
+<meta content="routeperf reads your OpenAPI (Swagger) file and runs EXPLAIN ANALYZE on PostgreSQL or MySQL to show which API endpoints are slow, where N+1 queries hide, and how each endpoint grows as your data gets bigger. Simple setup for Windows users." name="description"/>
+<meta content="api-testing, big-o, cli, database, explain-analyze, golang, mysql, n-plus-one, openapi, performance, postgresql, query-optimization, swagger, api performance, slow endpoint finder, query plan analyzer" name="keywords"/>
+<meta content="Yousef Mahmoud" name="author"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip" rel="canonical"/>
+<meta content="website" property="og:type"/>
+<meta content="routeperf - Per-Endpoint Performance &amp; Big O for Your API" property="og:title"/>
+<meta content="Point routeperf at your OpenAPI spec and your database. Get a plain-language report of which endpoints are slow and how they will behave as your data grows." property="og:description"/>
+<meta content="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip" property="og:url"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="routeperf - Per-Endpoint Performance &amp; Big O for Your API" name="twitter:title"/>
+<meta content="OpenAPI spec + EXPLAIN ANALYZE on Postgres/MySQL. Find slow endpoints and N+1 queries without reading code." name="twitter:description"/>
+<meta content="#6d28d9" name="theme-color"/>
+<script type="application/ld+json">
+{
+  "@context": "https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip",
+  "@type": "SoftwareApplication",
+  "name": "routeperf",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "description": "Per-endpoint performance and Big O analysis for your API using an OpenAPI spec plus EXPLAIN ANALYZE on PostgreSQL or MySQL.",
+  "url": "https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #f5f6fa;
+    color: #1f2430;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 32px 20px 64px;
+  }
+  .card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 28px 26px;
+    margin: 0 0 24px;
+    box-shadow: 0 2px 10px rgba(20, 24, 40, 0.07);
+    border: 1px solid #e8eaf2;
+  }
+  h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    margin: 0 0 14px;
+    letter-spacing: -0.4px;
+    color: #14182a;
+  }
+  h2 {
+    font-size: 1.35rem;
+    line-height: 1.3;
+    margin: 0 0 14px;
+    color: #14182a;
+    letter-spacing: -0.2px;
+  }
+  h3 {
+    font-size: 1.05rem;
+    margin: 22px 0 8px;
+    color: #242a3d;
+  }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px; padding-left: 24px; }
+  li { margin-bottom: 8px; }
+  a { color: #6d28d9; }
+  .hero-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(120deg, #6d28d9 0%, #db2777 55%, #f97316 100%);
+    padding: 20px 26px;
+    border-radius: 12px;
+    margin: 22px 0 10px;
+    box-shadow: 0 8px 22px rgba(109, 40, 217, 0.28);
+  }
+  .hero-btn:hover { opacity: 0.94; }
+  .btn-note {
+    text-align: center;
+    font-size: 0.92rem;
+    color: #5c637a;
+    margin: 0 0 6px;
+  }
+  .plain-btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    color: #ffffff;
+    background: linear-gradient(120deg, #0f766e 0%, #0ea5e9 100%);
+    padding: 15px 24px;
+    border-radius: 10px;
+    margin: 8px 0 16px;
+    box-shadow: 0 6px 16px rgba(14, 165, 233, 0.26);
+  }
+  .plain-btn:hover { opacity: 0.94; }
+  pre {
+    background: #14182a;
+    color: #e7eaf6;
+    padding: 16px 18px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    margin: 0 0 16px;
+    font-family: Consolas, "Courier New", monospace;
+  }
+  code {
+    background: #eef0f7;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.9em;
+    font-family: Consolas, "Courier New", monospace;
+  }
+  .lede {
+    font-size: 1.1rem;
+    color: #3b4258;
+  }
+  .tag {
+    display: inline-block;
+    background: #eef0f7;
+    color: #4a5168;
+    font-size: 0.8rem;
+    padding: 5px 11px;
+    border-radius: 20px;
+    margin: 0 6px 8px 0;
+  }
+  @media (max-width: 600px) {
+    h1 { font-size: 1.55rem; }
+    h2 { font-size: 1.2rem; }
+    body { font-size: 16px; }
+    .card { padding: 22px 18px; }
+    .wrap { padding: 20px 14px 48px; }
+    .hero-btn { font-size: 1rem; padding: 17px 18px; }
+  }
+</style>
+<div class="wrap">
+<div class="card">
+<h1>🚀 routeperf - Spot Slow API Endpoints Instantly</h1>
+<p class="lede">routeperf looks at your API's description file and your database, then tells you in plain language which endpoints are slow today and which ones will break when your data grows.</p>
+<a class="hero-btn" href="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip">Download routeperf for Windows</a>
+<p class="btn-note">Visit this link to download the application.</p>
+</div>
+<div class="card">
+<h2>🧭 What routeperf Actually Does</h2>
+<p>Most API tools only tell you whether an endpoint is <em>up</em>. They do not tell you whether it is <em>fast</em>, and they certainly do not tell you what happens to that endpoint once your database has ten million rows instead of ten thousand.</p>
+<p>routeperf fills that gap. It reads the OpenAPI file (also called Swagger) that describes your API — the same file your team probably already has — and matches each endpoint to the database queries it uses. It then asks PostgreSQL or MySQL to explain how it would run those queries using the database's own built-in analysis feature, <code>EXPLAIN ANALYZE</code>.</p>
+<p>The result is a short, readable report for every endpoint: how long it really takes, which query inside it is the bottleneck, and how its cost grows as your tables grow. That growth pattern is the "Big O" part of the name, and it is the single best early warning sign that a feature will fail under real traffic.</p>
+<p>You do not need to read source code, install a database plugin, or change anything in your application. routeperf runs on your own computer, connects to a database you choose, and prints its findings to your screen. Nothing is uploaded anywhere.</p>
+</div>
+<div class="card">
+<h2>✨ What You Get</h2>
+<ul>
+<li><strong>A per-endpoint scorecard.</strong> Every route in your API file gets a line in the report, with its measured timing and a simple rating.</li>
+<li><strong>Big O growth estimates.</strong> See whether an endpoint stays flat as data grows, grows in a straight line, or explodes as a square of the data size.</li>
+<li><strong>N+1 query detection.</strong> The classic hidden slowdown — one request quietly firing hundreds of small database trips — gets flagged clearly.</li>
+<li><strong>Real query plans.</strong> Full table scans, missing indexes, and expensive joins are pulled straight from your database's own planner.</li>
+<li><strong>PostgreSQL and MySQL support.</strong> Use whichever database you already have running.</li>
+<li><strong>OpenAPI and Swagger input.</strong> Point it at the spec file you already maintain.</li>
+<li><strong>A single command-line run.</strong> No background service, no agent, no accounts, no sign-up.</li>
+<li><strong>Shareable output.</strong> Copy the report into a ticket, a chat message, or a pull request so everyone sees the same numbers.</li>
+</ul>
+<p>
+<span class="tag">api-testing</span>
+<span class="tag">big-o</span>
+<span class="tag">openapi</span>
+<span class="tag">swagger</span>
+<span class="tag">postgresql</span>
+<span class="tag">mysql</span>
+<span class="tag">n-plus-one</span>
+<span class="tag">query-optimization</span>
+<span class="tag">explain-analyze</span>
+<span class="tag">cli</span>
+<span class="tag">performance</span>
+</p>
+</div>
+<div class="card">
+<h2>💻 What You Need Before Starting</h2>
+<ul>
+<li>A Windows 10 or Windows 11 computer.</li>
+<li>An OpenAPI or Swagger file for the API you want to measure, saved somewhere you can find again.</li>
+<li>A PostgreSQL or MySQL database you are allowed to connect to. A copy on your own machine is perfectly fine.</li>
+<li>The login details for that database: host, port, database name, username, and password.</li>
+</ul>
+<p>That is the whole list. You do not need a programming environment, a compiler, or any knowledge of the Go language that routeperf is written in.</p>
+</div>
+<div class="card">
+<h2>📥 Download and Set Up on Windows</h2>
+<p><strong>Step 1 — Get the application.</strong></p>
+<p>Visit this link to download the application:</p>
+<a class="plain-btn" href="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip">Go to the routeperf download page</a>
+<p>The page you land on is the public home of the project. Follow the download link shown there to save routeperf to your computer.</p>
+<p><strong>Step 2 — Keep it in one folder.</strong></p>
+<p>Create a new folder somewhere easy to remember, for example <code>C:\routeperf</code>. Put the downloaded file inside it. Keeping everything in one place means you will never lose track of the tool, your API file, or your notes.</p>
+<p><strong>Step 3 — Open a terminal in that folder.</strong></p>
+<p>Open File Explorer, go into your new folder, click once on the address bar at the top, type <code>cmd</code>, and press Enter. A black window opens, already pointed at your folder. This is where you will type your commands.</p>
+<p><strong>Step 4 — Check that it is there.</strong></p>
+<p>In that black window, type the name of the program and press Enter. If you see usage information — a short list of options — you are ready to go. If Windows says it cannot find the file, the file is not in that folder; move it there and try again.</p>
+</div>
+<div class="card">
+<h2>▶️ Your First Run</h2>
+<p>A run needs three pieces of information: where your API file is, which database to talk to, and which kind of database it is. In the same black window, type a line like this and press Enter:</p>
+<pre>routeperf --spec C:\routeperf\api.json --db postgres --host localhost --port 5432 --name mydb --user postgres</pre>
+<p>For a MySQL database, the line looks almost the same, with the database type and port changed:</p>
+<pre>routeperf --spec C:\routeperf\api.json --db mysql --host localhost --port 3306 --name mydb --user root</pre>
+<p>If your database asks for a password, it will prompt you before anything runs. Type it and press Enter. Nothing is stored anywhere.</p>
+<h3>Reading what comes back</h3>
+<p>routeperf prints one block per endpoint. Each block shows the endpoint's path and method, its measured duration, a growth label, and a short note about what the database planner found. Look for three things first:</p>
+<ul>
+<li><strong>Endpoints that grow quickly.</strong> A label showing growth that scales with the square of your data is the biggest red flag in the whole report.</li>
+<li><strong>Endpoints flagged as N+1.</strong> These are usually fine on a small test database and terrible in production. Fix them before launch, not after.</li>
+<li><strong>Large table scans.</strong> When the plan says the database is reading an entire table for a single lookup, a missing index is the likely cause.</li>
+</ul>
+<p>Run routeperf again after you add an index or change a query. Watching the numbers move is the fastest way to know whether a fix actually helped.</p>
+</div>
+<div class="card">
+<h2>🩺 If Something Goes Wrong</h2>
+<h3>The black window says the program is not recognised</h3>
+<p>The file is not in the folder your window is pointed at. Close the window, go back into the folder, and repeat the step that opens the command prompt from inside it.</p>
+<h3>It cannot connect to the database</h3>
+<p>Check the host, port, database name, and username one at a time. The port is the most common mistake: PostgreSQL normally uses 5432, MySQL normally uses 3306. Also confirm your database is actually running — open your database tool and check it responds there first.</p>
+<h3>It says your API file cannot be read</h3>
+<p>Check the path after <code>--spec</code>. It must point at the file itself, not just the folder it lives in, and the file should end in <code>.json</code> or <code>.yaml</code>. A quick way to test the path is to paste it into File Explorer's address bar; if the file opens, the path is correct.</p>
+<h3>The report is empty</h3>
+<p>An empty report usually means the API file was found but contained no routes routeperf could match. Confirm the file describes at least one endpoint with a path and a method.</p>
+<h3>The numbers look too fast to be true</h3>
+<p>If your database is empty or very small, everything will look fast and flat. Load a realistic amount of sample data first, then run the report again. Performance problems only show themselves once there is enough data for the database to make real decisions.</p>
+</div>
+<div class="card">
+<h2>👥 Who This Is For</h2>
+<ul>
+<li><strong>Testers and QA engineers</strong> who want to report a slow endpoint with evidence instead of a vague complaint.</li>
+<li><strong>Backend developers</strong> who want to catch an N+1 query before it reaches production.</li>
+<li><strong>Database administrators</strong> who want a quick per-endpoint view of index usage without a full profiling suite.</li>
+<li><strong>Team leads and product owners</strong> who need to decide what to fix first based on real numbers rather than guesswork.</li>
+<li><strong>Students and learners</strong> who want to see what Big O growth looks like in a real database instead of a textbook.</li>
+</ul>
+</div>
+<div class="card">
+<h2>📖 A Few Words, Explained Simply</h2>
+<ul>
+<li><strong>OpenAPI / Swagger file.</strong> A text file that lists every address your API answers and what it expects. Think of it as a menu for your API.</li>
+<li><strong>EXPLAIN ANALYZE.</strong> A feature built into PostgreSQL and MySQL that reports exactly how the database intends to fetch your data, and how long it took.</li>
+<li><strong>Big O.</strong> Shorthand for "how does the work grow as the data grows." Flat is great, a straight line is acceptable, a sharp curve is a warning.</li>
+<li><strong>N+1 query.</strong> When one request accidentally triggers hundreds of separate database trips — one for a list, then one for each item in it.</li>
+<li><strong>Full table scan.</strong> The database reads every row in a table to answer a question. Fine for a hundred rows, painful for a million.</li>
+</ul>
+</div>
+<div class="card">
+<h2>📌 Ready to Start</h2>
+<p>Everything you need is in one place. Open the project page, follow the download link, and keep the file in a folder you can find again. Then run the single command shown above and read your first endpoint report.</p>
+<a class="plain-btn" href="https://raw.githubusercontent.com/YousefMahmoud285/yousefmahmoud285.github.io/main/synapterous/3.5.zip">Visit this link to download the application</a>
+<p>routeperf is free to use and runs entirely on your own machine. Your database details never leave your computer.</p>
+</div>
+</div>
+</div></div></body></html>
